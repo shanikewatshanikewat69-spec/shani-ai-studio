@@ -1,58 +1,92 @@
+
 <!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101426">
-<meta name="description" content="Shani AI Studio - AI video editing app starter">
+<meta name="description" content="Shani AI Studio Video Editor">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
-<title>Shani AI Studio</title>
+<title>SHANI AI STUDIO</title>
 <link rel="stylesheet" href="style.css">
+<style>
+.editor{background:#151d33;border:1px solid #35415f;border-radius:15px;padding:15px;margin-top:14px}
+.editor label{display:block;margin:12px 0 6px;font-size:13px}
+.editor input[type=number]{width:100%;padding:12px;background:#0e1528;color:white;border:1px solid #46517b;border-radius:9px}
+.export-btn{width:100%;padding:14px;margin-top:16px;border:0;border-radius:12px;background:linear-gradient(100deg,#7c3aed,#2563eb);color:white;font-weight:bold;font-size:15px}
+#preview{width:100%;max-height:260px;margin-top:12px;border-radius:12px;background:#050812}
+#video{display:none}
+</style>
 </head>
 <body>
+
 <header>
   <div class="logo">✦</div>
-  <div><h1>SHANI AI STUDIO</h1><p>YOUR VIDEO. YOUR VISION.</p></div>
+  <div>
+    <h1>SHANI AI STUDIO</h1>
+    <p>YOUR VIDEO. YOUR VISION.</p>
+  </div>
   <span class="tag">BETA</span>
 </header>
+
 <main>
   <section class="hero">
-    <span class="eyebrow">AI VIDEO EDITOR</span>
+    <span class="eyebrow">VIDEO EDITOR</span>
     <h2>अपना वीडियो दो.<br><em>बाकी AI संभालेगा।</em></h2>
-    <p>वीडियो चुनो, अपनी पसंद बताओ और एडिटिंग रिक्वेस्ट तैयार करो।</p>
+    <p>वीडियो चुनो और अपने हिसाब से एडिटिंग तैयार करो।</p>
   </section>
+
   <section class="panel">
     <label class="section-title" for="video">1. अपना वीडियो चुनें</label>
-    <label class="upload" for="video"><span class="upload-icon">＋</span><strong>वीडियो अपलोड करें</strong><small>MP4, MOV आदि · फोन से चुनें</small></label>
+    <label class="upload" for="video">
+      <span class="upload-icon">＋</span>
+      <strong>वीडियो अपलोड करें</strong>
+      <small>MP4, MOV आदि · फोन से चुनें</small>
+    </label>
     <input id="video" type="file" accept="video/*">
     <div id="fileInfo" class="file-info">अभी कोई वीडियो नहीं चुना गया।</div>
     <video id="preview" controls playsinline hidden></video>
   </section>
+
+  <section class="editor">
+    <strong>2. वीडियो कटिंग सेटिंग</strong>
+    <label for="startTime">शुरू होने का समय (सेकंड)</label>
+    <input id="startTime" type="number" min="0" step="0.1" value="0">
+    <label for="endTime">खत्म होने का समय (सेकंड)</label>
+    <input id="endTime" type="number" min="0" step="0.1" placeholder="जैसे 15">
+    <p class="file-info">उदाहरण: 0 से 15 सेकंड तक का हिस्सा चुनें।</p>
+  </section>
+
   <section class="panel">
-    <label class="section-title" for="prompt">2. AI को बताएं कैसा एडिट चाहिए</label>
-    <textarea id="prompt" rows="4" placeholder="उदाहरण: Gaming attitude edit बनाओ, अच्छे सीन रखो, बेकार हिस्से हटाओ, beat sync और energetic music लगाओ..."></textarea>
+    <label class="section-title" for="prompt">3. AI को बताएं कैसा एडिट चाहिए</label>
+    <textarea id="prompt" rows="4" placeholder="जैसे Gaming attitude edit, cinematic effects और beat sync..."></textarea>
     <div class="chips">
-      <button type="button" class="chip" data-prompt="Cinematic style, smooth transitions, natural colour correction and suitable background music.">Cinematic</button>
-      <button type="button" class="chip" data-prompt="Gaming attitude edit, beat sync, energetic effects and suitable music.">Gaming</button>
-      <button type="button" class="chip" data-prompt="Happy memories edit, soft transitions and cheerful background music.">Memories</button>
+      <button type="button" class="chip" data-prompt="Cinematic style, smooth transitions and natural colours.">Cinematic</button>
+      <button type="button" class="chip" data-prompt="Gaming attitude edit and energetic effects.">Gaming</button>
+      <button type="button" class="chip" data-prompt="Happy memories edit with soft transitions.">Memories</button>
     </div>
   </section>
+
   <section class="panel">
-    <label class="section-title">3. वीडियो का फॉर्मेट</label>
+    <label class="section-title">4. वीडियो का फॉर्मेट</label>
     <div class="formats">
-      <label><input type="radio" name="format" value="9:16" checked> Reels / Shorts <small>9:16</small></label>
-      <label><input type="radio" name="format" value="16:9"> YouTube <small>16:9</small></label>
-      <label><input type="radio" name="format" value="1:1"> Square <small>1:1</small></label>
+      <label><input type="radio" name="format" value="9:16" checked> Reels / Shorts 9:16</label>
+      <label><input type="radio" name="format" value="16:9"> YouTube 16:9</label>
+      <label><input type="radio" name="format" value="1:1"> Square 1:1</label>
     </div>
   </section>
-  <button id="submit" class="primary" type="button">✦ एडिटिंग रिक्वेस्ट तैयार करें</button>
-  <p id="status" class="status" role="status">ध्यान दें: यह शुरुआती ऐप-डेमो है। AI सर्वर अभी कनेक्ट नहीं है, इसलिए यह अभी वीडियो को एडिट या एक्सपोर्ट नहीं करेगा।</p>
+
+  <button id="submit" class="export-btn" type="button">✦ वीडियो एडिट करें</button>
+  <p id="status" class="status">वीडियो कटिंग और Export का फीचर अगले चरण में जोड़ा जाएगा। AI एडिटिंग अभी उपलब्ध नहीं है।</p>
+
   <section class="panel note">
     <strong>आगे क्या जुड़ेगा?</strong>
-    <p>सुरक्षित वीडियो अपलोड, AI एडिटिंग सर्वर, म्यूजिक चयन, वीडियो रेंडरिंग और MP4 डाउनलोड। सर्वर जोड़ने से पहले खर्च और गोपनीयता की जाँच जरूरी है।</p>
+    <p>वीडियो कटिंग, MP4 Export, म्यूजिक, इफेक्ट्स और बाद में AI एडिटिंग।</p>
   </section>
 </main>
-<footer>SHANI AI STUDIO · Starter build</footer>
+
+<footer>SHANI AI STUDIO · BETA</footer>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
